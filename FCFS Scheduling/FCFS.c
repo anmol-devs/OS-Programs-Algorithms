@@ -5,7 +5,7 @@ int main() {
     int burst_time[20], waiting_time[20], turnaround_time[20];
     float avg_waiting_time = 0, avg_turnaround_time = 0;
 
-    // Step 1: Take input for number of processes
+    // Step 1: Input number of processes
     printf("Enter the number of processes: ");
     scanf("%d", &n);
 
@@ -16,19 +16,20 @@ int main() {
         scanf("%d", &burst_time[i]);
     }
 
-    // Step 3: Calculate waiting time for each process
-    waiting_time[0] = 0; // First process has 0 waiting time
+    // Step 3: Calculate Waiting Time
+    // Pehle process ko wait nahi karna padta (kyunki wo sabse pehle aaya)
+    waiting_time[0] = 0; 
+
     for(i = 1; i < n; i++) {
-        waiting_time[i] = burst_time[i - 1] + waiting_time[i - 1];
+        // Current process ka wait = Pichle process ka wait + Pichle process ka kaam (Burst)
+        waiting_time[i] = burst_time[i-1] + waiting_time[i-1];
     }
 
-    // Step 4: Calculate turnaround time
+    // Step 4: Calculate Turnaround Time & Averages
     for(i = 0; i < n; i++) {
+        // Turnaround Time = Khud ka kaam (Burst) + Wait kiya hua time
         turnaround_time[i] = burst_time[i] + waiting_time[i];
-    }
 
-    // Step 5: Calculate average times
-    for(i = 0; i < n; i++) {
         avg_waiting_time += waiting_time[i];
         avg_turnaround_time += turnaround_time[i];
     }
@@ -36,10 +37,10 @@ int main() {
     avg_waiting_time /= n;
     avg_turnaround_time /= n;
 
-    // Step 6: Display results
+    // Step 5: Display results
     printf("\nProcess\tBurst Time\tWaiting Time\tTurnaround Time\n");
     for(i = 0; i < n; i++) {
-        printf("%d\t\t%d\t\t%d\t\t%d\n", i + 1, burst_time[i], waiting_time[i], turnaround_time[i]);
+        printf("P%d\t\t%d\t\t%d\t\t%d\n", i + 1, burst_time[i], waiting_time[i], turnaround_time[i]);
     }
 
     printf("\nAverage Waiting Time: %.2f", avg_waiting_time);
